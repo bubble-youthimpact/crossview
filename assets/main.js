@@ -688,8 +688,16 @@
   }
   function renderWorksheet(root, acc) {
     var scope = root.closest('main') || document;
-    var banner = $('[data-ws-signin]', scope), status = $('[data-ws-status]', root), key = root.getAttribute('data-worksheet');
+    var banner = $('[data-ws-signin]', scope), nameDate = $('[data-ws-namedate]', scope), status = $('[data-ws-status]', root), key = root.getAttribute('data-worksheet');
     if (banner) banner.hidden = !!acc;
+    if (nameDate) {
+      nameDate.hidden = !acc;
+      if (acc) {
+        var nameOut = $('[data-ws-name-display]', nameDate), dateOut = $('[data-ws-date-display]', nameDate);
+        if (nameOut) nameOut.value = acc.name || '';
+        if (dateOut && !dateOut.value) dateOut.value = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+      }
+    }
     if (acc && root.getAttribute('data-ws-loaded') !== '1') {
       wsFill(root, (acc.worksheets || {})[key]);
       root.setAttribute('data-ws-loaded', '1');
