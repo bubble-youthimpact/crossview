@@ -347,7 +347,7 @@ body.menu-open{overflow:hidden}
 
 /* education hub */
 .cat-card{display:flex;gap:16px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;color:var(--ink);box-shadow:var(--shadow);min-width:0}
-.cat-card:hover{border-color:#bfcdfb}
+.cat-card:hover{border-color:#bfcdfb;text-decoration:none}
 .cat-card.is-soon{cursor:default;box-shadow:none;background:#fafbfd}
 .cat-card.is-soon:hover{transform:none;box-shadow:none;border-color:var(--line)}
 .cat-card.is-soon .feat-ic{background:#eef0f4;color:#9aa3b5}
