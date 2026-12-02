@@ -987,7 +987,8 @@ html.cv-in .login-btn .lb-out{display:none}
 .ws-note[hidden]{display:none}
 .ws-namedate{margin-top:20px}
 .ws-namedate[hidden]{display:none}
-.ws-namedate input[readonly]{cursor:default;color:var(--ink-2)}
+.ws-namedate .field input{width:100%;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#f6f8fc;border:1px solid #e3e8f2;border-radius:12px;padding:12px 14px}
+.ws-namedate input[readonly]{cursor:default}
 .ws-saved{display:block;margin-top:10px}
 .ws-part{margin-top:24px}
 .ws-part:first-child{margin-top:0}
