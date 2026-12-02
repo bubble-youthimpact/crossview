@@ -202,7 +202,7 @@ body.menu-open{overflow:hidden}
 
 .form{display:grid;gap:16px}
 .form label{display:grid;gap:6px;font-size:15px;font-weight:500;color:var(--ink-2)}
-.form input,.form textarea{width:100%;font:inherit;font-size:16px;border:1px solid #d9dee8;border-radius:12px;padding:11px 14px;background:#fff;color:var(--ink)}
+.form input,.form textarea{width:100%;font:inherit;font-weight:400;font-size:16px;border:1px solid #d9dee8;border-radius:12px;padding:11px 14px;background:#fff;color:var(--ink)}
 .form input:focus,.form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(64,113,253,.18)}
 .form .invalid{border-color:#e11d48}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -979,3 +979,29 @@ html.cv-in .login-btn .lb-out{display:none}
 .danger-text{color:#be123c}
 .small-modal{max-width:480px}
 .set-row:last-child{padding-bottom:0}
+
+/* ---------- worksheets (education hub) ---------- */
+.ws-meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0 0}
+.ws-note{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid #d7e0fd;border-radius:var(--radius);padding:16px 20px;margin-top:20px;margin-bottom:0}
+.ws-note p{margin:0;color:var(--navy);font-size:14.5px}
+.ws-note[hidden]{display:none}
+.ws-saved{display:block;margin-top:10px}
+.ws-part{margin-top:24px}
+.ws-part:first-child{margin-top:0}
+.ws-part-head{display:flex;gap:12px;align-items:baseline;margin-bottom:16px}
+.ws-part-num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center}
+.ws-part-head h2{font-size:21px;margin:0}
+.ws-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ws-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ws-scale{display:flex;gap:8px;flex-wrap:wrap}
+.ws-scale input{position:absolute;opacity:0;width:1px;height:1px}
+.ws-scale span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ws-scale input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.ws-scale input:focus-visible+span{box-shadow:0 0 0 3px rgba(64,113,253,.3)}
+[data-worksheet] .field input,[data-worksheet] .field textarea{background:#fff}
+[data-worksheet] .field input:hover,[data-worksheet] .field textarea:hover{background:#fff}
+[data-worksheet] .field input:focus,[data-worksheet] .field textarea:focus{background:#fff}
+.ws-save-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.ws-chip-wrap{white-space:normal;line-height:1.4;text-align:left;max-width:100%}
+@media (max-width:700px){.ws-grid-2{grid-template-columns:1fr}}
+@media (max-width:900px){.ws-grid-3{grid-template-columns:1fr}}

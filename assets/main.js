@@ -453,7 +453,7 @@
       var s = LS.get('cv-session', null), a = s && this._accounts()[s];
       if (!a) return null;
       return { uid: a.email, email: a.email, name: a.name, country: a.country || '', joined: a.joined, progress: a.progress || [],
-               role: a.role || 'member', provider: 'password', articles: this._articles().filter(function (x) { return x.uid === a.email; }) };
+               worksheets: a.worksheets || {}, role: a.role || 'member', provider: 'password', articles: this._articles().filter(function (x) { return x.uid === a.email; }) };
     },
     onChange: function (cb) { this._cbs.push(cb); var self = this; setTimeout(function () { cb(self.current()); }, 0); },
     _emit: function () { var c = this.current(); this._cbs.forEach(function (cb) { cb(c); }); return c; },
@@ -610,6 +610,7 @@
       var m = $('[data-gate-msg]', g); if (m) m.textContent = errorMsg || m.getAttribute('data-default');
     });
     $$('[data-member]').forEach(function (m) { m.hidden = !acc; });
+    $$('[data-worksheet]').forEach(function (w) { renderWorksheet(w, acc); });
     $$('[data-admin-only]').forEach(function (m) { m.hidden = !(acc && acc.role === 'admin'); });
     $$('[data-not-admin]').forEach(function (m) { m.hidden = !(acc && acc.role !== 'admin'); });
     if (!acc) return;
@@ -658,6 +659,61 @@
       f.removeAttribute('data-dirty');
     });
   }
+
+  /* ---------- worksheets (education hub, interactive — answers save to the signed-in account) */
+  function wsGather(root) {
+    var o = {};
+    $$('[name]', root).forEach(function (f) {
+      if (f.type === 'radio' || f.type === 'checkbox') { if (f.checked) o[f.name] = f.value; }
+      else o[f.name] = f.value;
+    });
+    return o;
+  }
+  function wsFill(root, data) {
+    if (!data) return;
+    $$('[name]', root).forEach(function (f) {
+      var v = data[f.name]; if (v === undefined) return;
+      if (f.type === 'radio' || f.type === 'checkbox') f.checked = (f.value === v);
+      else f.value = v;
+    });
+  }
+  function wsSaveNow(root, status) {
+    if (!ACC) { if (status) status.textContent = 'Sign in to save your answers.'; return; }
+    if (status) status.textContent = 'Saving…';
+    var key = root.getAttribute('data-worksheet'), all = Object.assign({}, ACC.worksheets || {});
+    all[key] = wsGather(root);
+    STORE.saveProfile({ worksheets: all }).then(function () {
+      if (status) status.textContent = 'Saved ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.';
+    }, function (err) { if (status) status.textContent = esc(err.message); });
+  }
+  function renderWorksheet(root, acc) {
+    var scope = root.closest('main') || document;
+    var banner = $('[data-ws-signin]', scope), status = $('[data-ws-status]', root), key = root.getAttribute('data-worksheet');
+    if (banner) banner.hidden = !!acc;
+    if (acc && root.getAttribute('data-ws-loaded') !== '1') {
+      wsFill(root, (acc.worksheets || {})[key]);
+      root.setAttribute('data-ws-loaded', '1');
+      if (status) status.textContent = (acc.worksheets || {})[key] ? 'Your saved answers are loaded.' : '';
+    }
+    if (acc === null && status && !/^Saving|^Saved/.test(status.textContent)) status.textContent = 'Sign in to save your answers.';
+  }
+  var WS_SAVE_T;
+  document.addEventListener('input', function (e) {
+    var root = e.target.closest && e.target.closest('[data-worksheet]');
+    if (!root) return;
+    var status = $('[data-ws-status]', root);
+    if (!ACC) { if (status) status.textContent = 'Sign in to save your answers.'; return; }
+    if (status) status.textContent = 'Saving…';
+    clearTimeout(WS_SAVE_T);
+    WS_SAVE_T = setTimeout(function () { wsSaveNow(root, status); }, 700);
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ws-save]');
+    if (!b) return;
+    var root = b.closest('[data-worksheet]'); if (!root) return;
+    clearTimeout(WS_SAVE_T);
+    wsSaveNow(root, $('[data-ws-status]', root));
+  });
 
   /* ---------- account settings */
   document.addEventListener('input', function (e) { var f = e.target.closest && e.target.closest('[data-profile-form]'); if (f) f.setAttribute('data-dirty', '1'); });
